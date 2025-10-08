@@ -1,0 +1,17 @@
+
+<div>
+    <h2>reservation List</h2>
+    <ul *ngIf="reservations.length; else noReservations">
+        <li *ngFor="let reservation of reservations; index as i">
+        Guest: {{reservation.guestName}}
+        Guest Email: {{reservation.guestEmail}}
+        Guest check-in date: {{reservation.checkInDate}}
+        Guest check-out date: {{reservation.checkOutDate}}
+        Guest room number: {{reservation.number}}
+        </li>
+    </ul>
+</div>
+
+<ng-template #noReservations>
+    <h2>No reservations available</h2>
+</ng-template>
