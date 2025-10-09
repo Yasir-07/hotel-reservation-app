@@ -1,17 +1,44 @@
+<app-home></app-home>
 
-<div>
-    <h2>reservation List</h2>
-    <ul *ngIf="reservations.length; else noReservations">
-        <li *ngFor="let reservation of reservations; index as i">
-        Guest: {{reservation.guestName}}
-        Guest Email: {{reservation.guestEmail}}
-        Guest check-in date: {{reservation.checkInDate}}
-        Guest check-out date: {{reservation.checkOutDate}}
-        Guest room number: {{reservation.number}}
-        </li>
-    </ul>
-</div>
+<h3 class="mt-5 mb-3 text-center">Reservation List</h3>
+
+<table class="table table-striped" *ngIf="reservations.length; else noReservations">
+  <thead>
+    <tr>
+      <th>Guest</th>
+      <th>Email</th>
+      <th>Room No.</th>
+      <th>Check-In Date</th>
+      <th>Check-Out Date</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let reservation of reservations; index as i">
+      <td>{{ reservation.guestName }}</td>
+      <td>{{ reservation.guestEmail }}</td>
+      <td>{{ reservation.number }}</td>
+      <td>{{ reservation.checkInDate }}</td>
+      <td>̊ {{ reservation.checkOutDate }}</td>
+      <td>
+        <button
+          class="btn btn-sm btn-danger mx-1"
+          (click)="deleteReservation(reservation.id)"
+        >
+          Delete
+        </button>
+        <button
+          class="btn btn-sm btn-secondary mx-1"
+          [routerLink]="['/edit', reservation.id]"
+        >
+          Edit
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
 
 <ng-template #noReservations>
-    <h2>No reservations available</h2>
+  <h3 class="text-center">No reservations available</h3>
 </ng-template>

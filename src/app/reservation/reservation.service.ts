@@ -13,28 +13,28 @@ export class ReservationService {
 
   }
   
-
   getReservations(): Reservation[]{
     return this.reservations;
   }
 
-  getReservationByID(id: number): Reservation | undefined{
+  getReservationByID(id: string): Reservation | undefined{
     return this.reservations.find(item => item.id === id);
   }
 
   addReservation(reservation: Reservation): void{
+    reservation.id = Date.now().toString();
     this.reservations.push(reservation);
     localStorage.setItem("reservations", JSON.stringify(this.reservations));
   }
 
-  deleteReservation(id: number): void{
+  deleteReservation(id: string): void{
     let idx = this.reservations.findIndex(item => item.id === id);
     this.reservations.splice(idx, 1);
     localStorage.setItem("reservations", JSON.stringify(this.reservations));
   }
 
-  updateReservation(updatedReservation : Reservation) : void{
-    let idx = this.reservations.findIndex(item => item.id === updatedReservation.id);
+  updateReservation(id: string, updatedReservation : Reservation) : void{
+    let idx = this.reservations.findIndex(item => item.id === id);
     this.reservations[idx] = updatedReservation;
     localStorage.setItem("reservations", JSON.stringify(this.reservations));
   }

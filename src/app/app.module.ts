@@ -13,8 +13,8 @@ import { ReservationModule } from './reservation/reservation.module';
   imports: [
     BrowserModule,
     AppRoutingModule,
-    // HomeModule,
-    // ReservationModule
+    HomeModule,
+    ReservationModule
   ],
   providers: [],
   bootstrap: [AppComponent]
